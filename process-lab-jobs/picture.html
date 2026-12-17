@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process Lab Jobs | Interconnect Process Lab</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="report.css?v=saved-2">
+  <script src="report.js?v=saved-2" defer></script>
+</head>
+<body>
+  <header class="sitebar">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IPL</span>Process Lab</a>
+    <span class="private-label">Report picture · No sign-in required</span>
+  </header>
+  <main>
+    <section class="report-heading" aria-labelledby="report-title">
+      <div class="heading-copy">
+        <div class="title-line"><img src="icon.svg" alt="" width="48" height="48"><h1 id="report-title">Process Lab Jobs</h1></div>
+        <p class="subtitle">The full jobs table and process progress.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="refresh">Refresh picture</button>
+        <button type="button" class="secondary" id="zoom" aria-pressed="false">Zoom in</button>
+        <button type="button" class="secondary" id="fullscreen">Full screen</button>
+        <a class="button secondary" id="open-picture" href="table.png" target="_blank" rel="noopener">Open picture</a>
+      </div>
+    </section>
+    <section class="refresh-bar" aria-label="Picture updates">
+      <label><input type="checkbox" id="auto-refresh" checked>Check for updates every minute</label>
+      <span id="captured-at">Loading picture details…</span>
+    </section>
+    <p class="data-note">The last saved picture stays visible during updates. New captures are scheduled every 20 minutes, with a freshness target of less than 29 minutes. Captures require the publishing PC and Power BI to be available.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Loading the latest picture…</p>
+    <section class="report-shell picture-shell" id="report-shell" aria-label="Full Process Lab Jobs table picture" tabindex="0">
+      <img id="table-picture" src="table.png?v=saved-2" alt="Process Lab Jobs: main jobs table and process progress for Stryfe, Shredder, Splinter, Cyclops NPO, Wolverine, Cyclops 2, Sagitta, Havok and Gorgon2.">
+    </section>
+    <p class="data-note" id="last-checked"></p>
+    <noscript><p>The picture is available above. Reload this page to check for a newer version.</p></noscript>
+  </main>
+</body>
+</html>
