@@ -41,26 +41,17 @@ Edit `platforms.json` on GitHub (the pencil icon), add one entry, and commit. Th
 - `repo` is optional. When set, the hub shows when that repo was last updated.
 - Leave `url` empty to show "Link needed".
 
-## Process Lab Jobs (Power BI)
+## Process Lab Jobs picture
 
-The **Process Lab Jobs** chart icon opens `process-lab-jobs/`, which displays the full authenticated Power BI report. The existing Users rules still determine which hub identities can open the tile. New applications default to No access for unlisted users; the owner can grant this application in Users. These hub rules are presentation controls only. Microsoft sign-in and the report's Power BI permissions protect the actual data, including for direct page visits.
+The **Process Lab Jobs** chart icon opens `process-lab-jobs/` as a public picture of the full Progress Job table. The owner explicitly approved public publication of the full lab table on 17 December 2026. This tile alone has `publicSnapshot: true` and opens without selecting a hub email. Other applications retain their existing access behavior. The picture and its Git history are public, including for direct image URLs.
 
-The report page provides **Refresh**, **Full screen**, **Open in Power BI**, and an enabled-by-default 30-minute automatic reload. Hidden tabs defer automatic reload until visible again. Manual reload restarts the 30-minute timer. Disabling auto-refresh leaves manual Refresh available. Reloading resets report selections. The timestamp means **Last reload requested**; neither an iframe load event nor the browser timer proves a source-data update succeeded.
+The page provides **Refresh picture**, **Zoom in / Fit to width**, **Full screen**, and **Open picture**. It checks for the latest published snapshot every 30 minutes and when an overdue hidden tab becomes visible. It uses the repository's raw snapshot metadata/image to avoid waiting for a Pages deployment, with a same-site metadata fallback. Failed downloads retain the previous image. The page shows the actual capture time and warns once a capture is over 45 minutes old.
 
-`process-lab-jobs/report-config.json` contains only Power BI identifiers, with no credentials or report data. Its initial `reportId` was read from `Connections.RemoteArtifacts.ReportId` in the user's `PROCESS LAB JOBS.pbix`. This saved ID does **not** confirm that the report still exists, has the latest local changes, or is accessible in the intended workspace. Verify it with the owner before treating the integration as connected. No PBIX, screenshots, exported table rows, or local file paths are published with this application.
+`table.png` is the full table image. `snapshot.json` records its `capturedAt`, dimensions and whether source refresh was requested. `dataRefreshedAt` remains null because a successful screenshot does not prove a Power BI source refresh completed. The viewer contains no Power BI iframe, account connection, credentials or access tokens.
 
-To finish the live connection:
+The publishing job runs every 30 minutes through Codex on the owner's PC. It uses the local `capture-process-lab-jobs.ps1` helper to request Refresh in Power BI Desktop, select **Progress Job**, fit and capture the full table, verify the resulting picture, and publish image plus metadata in one Git commit through the authenticated GitHub connection. The script validates the expected report title, canvas bounds and header rendering, and restores the Power BI window placement afterward. Source refresh completion is not independently certified. Do not replace the public picture if capture/refresh shows an error or a dialog.
 
-1. Open the intended report in Power BI Service. If it is only local, publish it to the approved organizational workspace first.
-2. Choose **File > Embed report > Website or portal**. Use the secure embed link, which requires sign-in; do not use the public **Publish to web** option for lab information.
-3. Confirm the link's `reportId` in `report-config.json`. Set `groupId` to its workspace ID and `tenantId` to its `ctid` when supplied; optionally set `pageName` to the desired report section. Leave unused fields `null`. The application always constructs an HTTPS `app.powerbi.com/reportEmbed` URL with `autoAuth=true`.
-4. Grant the intended viewers access to the report and the required Power BI licenses. Verify that an authorized viewer can see the entire Progress Job table, and an unauthorized viewer cannot.
-5. Configure the report's semantic model credentials, gateway if needed, and source-data refresh schedule in Power BI. A browser reload only retrieves the latest available model data; it does not refresh an Import model or read the local PBIX. Around-the-clock half-hour scheduled refresh in Power BI Service requires a capacity/license supporting 48 refreshes per day; shared Pro capacity supports up to 8. This repository does not configure that schedule or trigger model refresh jobs. An on-demand **source-data** refresh button would additionally require an authorized backend/API integration with refresh-job status, distinct from the present report reload button.
-6. Commit configuration changes and verify the page after the Pages deployment succeeds. If the report is hosted in Power BI Report Server instead, use its organization-approved embedding and refresh integration; the current adapter targets Power BI Service.
-
-The full report page has a tall canvas, supports report navigation, and can open in a new tab if embedded sign-in is blocked. A successful frame load can also show a sign-in or access-denied page; the wrapper deliberately does not claim report data was loaded or updated.
-
-References: [Secure report embedding](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-embed-secure), [scheduled refresh limits](https://learn.microsoft.com/power-bi/refresh-scheduled-refresh).
+The PC, Codex, Power BI Desktop and required source connections must be available for automatic publication. If unavailable, the last good picture remains visible and becomes marked stale. This is a PC-dependent publisher, not an always-on server service. **Refresh picture** checks for the latest published image; it does not remotely control Power BI on the PC. Changing the source layout may require adjusting and validating the capture helper. No PBIX or source workbook is published.
 
 ## X-Section
 

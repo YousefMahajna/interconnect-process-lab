@@ -33,6 +33,11 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); 
 .help { margin-top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; font-size: .875rem; color: var(--muted); }
 .help p { margin: 8px 0 0; }
 .fallback { padding: 24px; color: #111; }
+.picture-shell { overflow: auto; }
+#table-picture { display: block; width: 100%; height: auto; }
+.picture-shell.zoomed #table-picture { width: auto; max-width: none; }
+.picture-shell:fullscreen { background: #fff; }
+.refresh-bar > span { color: var(--muted); }
 @media (max-width: 640px) {
   .sitebar { padding: 16px; flex-wrap: wrap; gap: 12px; }
   main { padding: 16px 16px 32px; }

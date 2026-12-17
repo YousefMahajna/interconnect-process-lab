@@ -385,10 +385,11 @@ button.item:hover .disc { transform: scale(1.04); }
   }
   function addTile(p, action) {
     var cell = el("div", "cell"), selected = Boolean(EMAIL);
+    var publicPicture = p.id === "process-lab-jobs" && p.publicSnapshot === true;
     cell.dataset.platform = p.id;
     var level = action ? (Policy.isOwner(EMAIL) ? "admin" : null) : selected ? levelFor(p) : null;
-    var allowed = Boolean(level), entryAction = !selected ? openSignIn : action && allowed ? action : null;
-    var opensLink = selected && allowed && Boolean(p.url);
+    var allowed = publicPicture || Boolean(level), entryAction = !selected && !publicPicture ? openSignIn : action && allowed ? action : null;
+    var opensLink = (selected || publicPicture) && allowed && Boolean(p.url);
     var cls = "item" + (selected && !allowed ? " locked" : "") + (!p.url && !action ? " off" : "");
     var node = entryAction ? el("button", cls) : opensLink ? el("a", cls) : el("div", cls);
     if (entryAction) { node.type = "button"; node.addEventListener("click", entryAction); node.setAttribute("aria-controls", selected ? "panel" : "signInPanel"); }
@@ -404,14 +405,14 @@ button.item:hover .disc { transform: scale(1.04); }
       }
     }
     else if (selected && !allowed) node.setAttribute("aria-disabled", "true");
-    if (!selected) node.setAttribute("aria-label", "Sign in to open " + p.title);
+    if (!selected && !publicPicture) node.setAttribute("aria-label", "Sign in to open " + p.title);
     var disc = el("span", "disc");
     var palette = ({ "process-lab-jobs": ["#F2C811", "#111111"], adhesives: ["#76B900", "#111111"], "build-plan": ["#76B900", "#111111"], activities: ["#0068D9", "#FFFFFF"], recipes: ["#111111", "#76B900"], engineers: ["#0068D9", "#76B900"], users: ["#111111", "#76B900"] })[p.id] || ["#0068D9", "#FFFFFF"];
     if ((p.url || action) && (!selected || allowed)) disc.style.background = palette[0];
     disc.appendChild(icon(p.icon, selected && !allowed ? null : (p.url || action) ? palette[1] : null));
-    var tag = !selected ? "Sign in to open" : !allowed ? "Locked" : action ? "Application permissions" : p.url ? (p.group || "") : "Link needed";
+    var tag = publicPicture ? "Report picture" : !selected ? "Sign in to open" : !allowed ? "Locked" : action ? "Application permissions" : p.url ? (p.group || "") : "Link needed";
     node.append(disc, el("span", "name", p.title), el("span", "tag", tag));
-    node.appendChild(el("span", "role" + (selected && !allowed ? " denied" : ""), !selected ? "Sign in" : level ? Policy.LEVELS[level] : "No access"));
+    node.appendChild(el("span", "role" + (selected && !allowed ? " denied" : ""), publicPicture ? "No sign-in required" : !selected ? "Sign in" : level ? Policy.LEVELS[level] : "No access"));
     if (!action && p.url && p.repo && STAMPS[p.repo]) {
       var date = new Date(STAMPS[p.repo]);
       if (!Number.isNaN(date.getTime())) node.appendChild(el("span", "stamp", "Updated " + fmt.format(date)));
