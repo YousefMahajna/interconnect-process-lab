@@ -28,10 +28,13 @@
         : 'Showing the latest published picture.';
     }
     function loadMetadata(base) {
-      return win.fetch(base + 'snapshot.json?check=' + Date.now(), { cache: 'no-store' }).then(function (response) {
+      var controller = new win.AbortController();
+      var timeout = win.setTimeout(function () { controller.abort(); }, 10000);
+      return win.fetch(base + 'snapshot.json?check=' + Date.now(), { cache: 'no-store', signal: controller.signal }).then(function (response) {
         if (!response.ok) throw new Error('Picture update unavailable.');
         return response.json();
-      }).then(function (value) { return { snapshot: validateSnapshot(value, Date.now()), base: base }; });
+      }).then(function (value) { return { snapshot: validateSnapshot(value, Date.now()), base: base }; })
+        .finally(function () { win.clearTimeout(timeout); });
     }
     function check() {
       if (busy) return;
@@ -55,6 +58,7 @@
         doc.getElementById('last-checked').textContent = 'Last checked: ' + format.format(new Date(lastCheck));
         describe();
       }).catch(function () {
+        if (!snapshot) doc.getElementById('captured-at').textContent = 'Capture time unavailable';
         status.textContent = 'Could not check for a newer picture. Showing the last available image; try Refresh picture again.';
       }).finally(function () { busy = false; refresh.disabled = false; });
     }
