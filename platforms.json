@@ -5,6 +5,15 @@
   },
   "platforms": [
     {
+      "id": "process-lab-jobs",
+      "title": "Process Lab Jobs",
+      "group": "Lab",
+      "url": "https://yousefmahajna.github.io/interconnect-process-lab/process-lab-jobs/",
+      "repo": "interconnect-process-lab",
+      "icon": "chart",
+      "color": "#F2C811"
+    },
+    {
       "id": "adhesives",
       "title": "Adhesive Inventory",
       "group": "Lab",

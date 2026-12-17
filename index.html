@@ -275,6 +275,7 @@ button.item:hover .disc { transform: scale(1.04); }
     users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.4 5 5.3"/>',
     layers: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>',
     book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/>',
+    chart: '<rect x="3" y="13" width="5" height="8" rx="1"/><rect x="9.5" y="8" width="5" height="13" rx="1"/><rect x="16" y="3" width="5" height="18" rx="1"/>',
     grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
   };
 
@@ -405,7 +406,7 @@ button.item:hover .disc { transform: scale(1.04); }
     else if (selected && !allowed) node.setAttribute("aria-disabled", "true");
     if (!selected) node.setAttribute("aria-label", "Sign in to open " + p.title);
     var disc = el("span", "disc");
-    var palette = ({ adhesives: ["#76B900", "#111111"], "build-plan": ["#76B900", "#111111"], activities: ["#0068D9", "#FFFFFF"], recipes: ["#111111", "#76B900"], engineers: ["#0068D9", "#76B900"], users: ["#111111", "#76B900"] })[p.id] || ["#0068D9", "#FFFFFF"];
+    var palette = ({ "process-lab-jobs": ["#F2C811", "#111111"], adhesives: ["#76B900", "#111111"], "build-plan": ["#76B900", "#111111"], activities: ["#0068D9", "#FFFFFF"], recipes: ["#111111", "#76B900"], engineers: ["#0068D9", "#76B900"], users: ["#111111", "#76B900"] })[p.id] || ["#0068D9", "#FFFFFF"];
     if ((p.url || action) && (!selected || allowed)) disc.style.background = palette[0];
     disc.appendChild(icon(p.icon, selected && !allowed ? null : (p.url || action) ? palette[1] : null));
     var tag = !selected ? "Sign in to open" : !allowed ? "Locked" : action ? "Application permissions" : p.url ? (p.group || "") : "Link needed";
